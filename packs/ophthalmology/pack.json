@@ -1,0 +1,21 @@
+{
+  "code": "ophthalmology",
+  "name": "Ophthalmology / Eye Clinic",
+  "short": "Eye Clinic",
+  "icon": "visibility",
+  "order": 1,
+  "description": "The original ClinicFlow eye-clinic workflow: case history, visual acuity, IOP, slit-lamp & fundus, refraction, glasses prescription and optical billing.",
+  "features": ["ocular_exam", "eye_soap_templates", "optical_billing"],
+  "default_modules": ["billing", "pharmacy", "lab"],
+  "forms": [],
+  "services": [
+    { "name": "Comprehensive Eye Examination", "category": "consultation", "price": 15000 },
+    { "name": "Eye Review / Follow-up", "category": "consultation", "price": 8000 },
+    { "name": "Refraction", "category": "procedure", "price": 5000 },
+    { "name": "Tonometry (IOP)", "category": "procedure", "price": 4000 },
+    { "name": "Fundoscopy", "category": "procedure", "price": 6000 },
+    { "name": "Single Vision Lenses (pair)", "category": "lenses", "price": 25000 },
+    { "name": "Progressive Lenses (pair)", "category": "lenses", "price": 75000 },
+    { "name": "Standard Frame", "category": "frames", "price": 20000 }
+  ]
+}

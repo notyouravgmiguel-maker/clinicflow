@@ -1,0 +1,57 @@
+{
+  "code": "general_practice",
+  "name": "General Practice",
+  "short": "General",
+  "icon": "stethoscope",
+  "order": 3,
+  "description": "Standard consultations with systems review, physical examination, chronic-care flags and referrals, on top of the shared SOAP notes and vitals.",
+  "features": [],
+  "default_modules": ["billing", "pharmacy", "lab"],
+  "forms": [
+    {
+      "code": "gp_consultation",
+      "name": "General Consultation",
+      "version": 1,
+      "sections": [
+        {
+          "title": "History",
+          "fields": [
+            { "key": "presenting_complaint", "label": "Presenting complaint", "type": "textarea", "soap": "subjective" },
+            { "key": "hpi", "label": "History of presenting illness", "type": "textarea", "soap": "subjective" },
+            { "key": "duration", "label": "Duration", "type": "text" },
+            { "key": "systems_review", "label": "Review of systems", "type": "textarea" }
+          ]
+        },
+        {
+          "title": "Examination",
+          "fields": [
+            { "key": "general_exam", "label": "General examination", "type": "textarea", "soap": "objective" },
+            { "key": "spo2", "label": "SpO₂ (%)", "type": "number", "min": 50, "max": 100, "soap": "objective" },
+            { "key": "resp_rate", "label": "Respiratory rate (/min)", "type": "number", "soap": "objective" },
+            { "key": "height_cm", "label": "Height (cm)", "type": "number" },
+            { "key": "system_exam", "label": "Systemic examination (CVS, RS, Abdomen, CNS)", "type": "textarea", "soap": "objective" }
+          ]
+        },
+        {
+          "title": "Assessment & Plan",
+          "fields": [
+            { "key": "diagnosis", "label": "Working diagnosis", "type": "textarea", "soap": "assessment" },
+            { "key": "chronic_condition", "label": "Chronic-care programme", "type": "select", "options": ["None", "Hypertension", "Diabetes", "Asthma", "Sickle cell", "HIV", "Other"] },
+            { "key": "management", "label": "Management plan", "type": "textarea", "soap": "plan" },
+            { "key": "referral", "label": "Referral (specialist / facility)", "type": "text", "soap": "plan" }
+          ]
+        }
+      ]
+    }
+  ],
+  "services": [
+    { "name": "General Consultation", "category": "consultation", "price": 8000 },
+    { "name": "Follow-up Consultation", "category": "consultation", "price": 5000 },
+    { "name": "Malaria RDT", "category": "lab", "price": 2500 },
+    { "name": "Full Blood Count (FBC)", "category": "lab", "price": 6000 },
+    { "name": "Urinalysis", "category": "lab", "price": 3000 },
+    { "name": "Fasting Blood Sugar", "category": "lab", "price": 2500 },
+    { "name": "Wound Dressing", "category": "procedure", "price": 4000 },
+    { "name": "Injection Administration", "category": "procedure", "price": 1500 }
+  ]
+}

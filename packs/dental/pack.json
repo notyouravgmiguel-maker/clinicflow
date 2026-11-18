@@ -1,0 +1,78 @@
+{
+  "code": "dental",
+  "name": "Dentistry / Dental Clinic",
+  "short": "Dental",
+  "icon": "dentistry",
+  "order": 2,
+  "description": "Interactive FDI tooth chart with per-tooth conditions and procedures, dental examination form, treatment notes and dental procedure price list.",
+  "features": ["dental_chart"],
+  "default_modules": ["billing", "pharmacy"],
+  "tooth_conditions": [
+    { "code": "caries", "label": "Caries", "color": "#dc2626" },
+    { "code": "filled", "label": "Filled / Restored", "color": "#2563eb" },
+    { "code": "missing", "label": "Missing", "color": "#6b7280" },
+    { "code": "fractured", "label": "Fractured", "color": "#ea580c" },
+    { "code": "rct", "label": "Root canal treated", "color": "#7c3aed" },
+    { "code": "crown", "label": "Crown", "color": "#ca8a04" },
+    { "code": "mobile", "label": "Mobile", "color": "#db2777" },
+    { "code": "impacted", "label": "Impacted", "color": "#0d9488" }
+  ],
+  "procedures": [
+    { "code": "scale_polish", "label": "Scaling & polishing" },
+    { "code": "filling", "label": "Filling" },
+    { "code": "extraction", "label": "Extraction" },
+    { "code": "rct", "label": "Root canal treatment" },
+    { "code": "crown", "label": "Crown" },
+    { "code": "bridge", "label": "Bridge" },
+    { "code": "implant", "label": "Implant" },
+    { "code": "fluoride", "label": "Fluoride application" },
+    { "code": "sealant", "label": "Fissure sealant" }
+  ],
+  "forms": [
+    {
+      "code": "dental_exam",
+      "name": "Dental Examination",
+      "version": 1,
+      "sections": [
+        {
+          "title": "History",
+          "fields": [
+            { "key": "chief_complaint", "label": "Chief complaint", "type": "textarea", "soap": "subjective" },
+            { "key": "pain_score", "label": "Pain score (0-10)", "type": "number", "min": 0, "max": 10 },
+            { "key": "last_dental_visit", "label": "Last dental visit", "type": "text" }
+          ]
+        },
+        {
+          "title": "Extra-oral & Intra-oral",
+          "fields": [
+            { "key": "extra_oral", "label": "Extra-oral findings (face, TMJ, lymph nodes)", "type": "textarea", "soap": "objective" },
+            { "key": "soft_tissue", "label": "Soft tissues (gingiva, mucosa, tongue)", "type": "textarea", "soap": "objective" },
+            { "key": "oral_hygiene", "label": "Oral hygiene", "type": "select", "options": ["Good", "Fair", "Poor"], "soap": "objective" },
+            { "key": "occlusion", "label": "Occlusion", "type": "select", "options": ["Class I", "Class II div 1", "Class II div 2", "Class III", "Open bite", "Cross bite"] },
+            { "key": "periodontal", "label": "Periodontal status", "type": "select", "options": ["Healthy", "Gingivitis", "Mild periodontitis", "Moderate periodontitis", "Severe periodontitis"], "soap": "objective" }
+          ]
+        },
+        {
+          "title": "Investigations & Plan",
+          "fields": [
+            { "key": "xrays", "label": "Radiographs taken", "type": "select", "options": ["None", "Periapical", "Bitewing", "OPG / Panoramic", "CBCT"] },
+            { "key": "diagnosis", "label": "Diagnosis", "type": "textarea", "soap": "assessment" },
+            { "key": "treatment_plan", "label": "Treatment plan / sequencing", "type": "textarea", "soap": "plan" },
+            { "key": "consent_obtained", "label": "Treatment consent obtained", "type": "checkbox" }
+          ]
+        }
+      ]
+    }
+  ],
+  "services": [
+    { "name": "Dental Consultation", "category": "consultation", "price": 10000 },
+    { "name": "Scaling & Polishing", "category": "procedure", "price": 20000 },
+    { "name": "Composite Filling (per tooth)", "category": "procedure", "price": 25000 },
+    { "name": "Simple Extraction (per tooth)", "category": "procedure", "price": 15000 },
+    { "name": "Surgical Extraction", "category": "procedure", "price": 45000 },
+    { "name": "Root Canal Treatment (per tooth)", "category": "procedure", "price": 80000 },
+    { "name": "Porcelain Crown", "category": "procedure", "price": 120000 },
+    { "name": "Periapical X-ray", "category": "procedure", "price": 5000 },
+    { "name": "OPG / Panoramic X-ray", "category": "procedure", "price": 15000 }
+  ]
+}
